@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SIBAU CampusFix</title>
+    <link rel="icon" href="assets/images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.jpg" alt="Sukkur IBA Logo">
+            <div>
+                <h2>SIBAU CampusFix</h2>
+                <p>SUKKUR IBA UNIVERSITY</p>
+            </div>
+        </a>
+
+        <nav class="menu">
+            <p class="menu-title">ADMIN</p>
+            <a href="admin-dashboard.html" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="all-issues.html"><i class="fa-solid fa-list-check"></i> All Issues <span class="count" id="pending-count">0</span></a>
+            <a href="statistics.html"><i class="fa-solid fa-chart-column"></i> Statistics</a>
+            <p class="menu-title">ACCOUNT</p>
+            <a href="login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+
+        <p class="sidebar-footer">&copy; Sukkur IBA University</p>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Admin Dashboard</h1>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search issues...">
+            </div>
+            <a href="#" class="bell"><i class="fa-regular fa-bell"></i><span></span></a>
+            <div class="user-info">
+                <div class="avatar" id="user-avatar"></div>
+                <div>
+                    <h4 id="user-name"></h4>
+                    <p id="user-role"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+
+            <div class="welcome-box">
+                <small id="today-date"></small>
+                <h2>Welcome, Admin</h2>
+                <p id="welcome-text">Loading...</p>
+                <a href="all-issues.html?status=Reported" class="btn btn-white"><i class="fa-solid fa-list-check"></i>Review New Issues</a>
+                <a href="statistics.html" class="btn btn-border"><i class="fa-solid fa-chart-column"></i>View Statistics</a>
+            </div>
+
+            <!-- Summary cards -->
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon icon-blue"><i class="fa-solid fa-layer-group"></i></div>
+                    <div><h3 id="count-total">0</h3><p>Total Issues</p></div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-orange"><i class="fa-solid fa-clock"></i></div>
+                    <div><h3 id="count-pending">0</h3><p>Pending</p></div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-sky"><i class="fa-solid fa-rotate"></i></div>
+                    <div><h3 id="count-progress">0</h3><p>In Progress</p></div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div><h3 id="count-resolved">0</h3><p>Resolved</p></div>
+                </div>
+            </div>
+
+            <div class="two-columns">
+
+                <!-- Recent reports -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Recent Reports</h3>
+                        <a href="all-issues.html">View All &rarr;</a>
+                    </div>
+                    <div class="table-box">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Reported By</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <!-- rows are added by admin.js -->
+                            <tbody id="recent-reports"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Status overview -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Status Overview</h3>
+                    </div>
+                    <!-- bars are added by admin.js -->
+                    <div class="panel-body" id="status-bars"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/sample-data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

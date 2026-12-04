@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - SIBAU CampusFix</title>
+    <link rel="icon" href="assets/images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.jpg" alt="Sukkur IBA Logo">
+            <div>
+                <h2>SIBAU CampusFix</h2>
+                <p>SUKKUR IBA UNIVERSITY</p>
+            </div>
+        </a>
+
+        <nav class="menu">
+            <p class="menu-title">ADMIN</p>
+            <a href="admin-dashboard.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="all-issues.html"><i class="fa-solid fa-list-check"></i> All Issues <span class="count" id="pending-count">0</span></a>
+            <a href="statistics.html" class="active"><i class="fa-solid fa-chart-column"></i> Statistics</a>
+            <p class="menu-title">ACCOUNT</p>
+            <a href="login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+
+        <p class="sidebar-footer">&copy; Sukkur IBA University</p>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Statistics &amp; Reports</h1>
+            <a href="#" class="bell"><i class="fa-regular fa-bell"></i><span></span></a>
+            <div class="user-info">
+                <div class="avatar" id="user-avatar"></div>
+                <div>
+                    <h4 id="user-name"></h4>
+                    <p id="user-role"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+
+            <div class="stats-toolbar">
+                <p class="muted">All numbers are calculated from the current issue data.</p>
+                <div>
+                    <button type="button" class="btn btn-light" id="reset-btn"><i class="fa-solid fa-rotate-left"></i>Reset Demo Data</button>
+                    <button type="button" class="btn btn-blue" id="export-btn"><i class="fa-solid fa-download"></i>Export CSV</button>
+                </div>
+            </div>
+
+            <!-- Summary cards -->
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon icon-blue"><i class="fa-solid fa-layer-group"></i></div>
+                    <div><h3 id="stat-total">0</h3><p>Total Issues</p></div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-green"><i class="fa-solid fa-percent"></i></div>
+                    <div><h3 id="stat-rate">0%</h3><p>Resolution Rate</p></div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-sky"><i class="fa-solid fa-stopwatch"></i></div>
+                    <div><h3 id="stat-time">-</h3><p>Avg. Time to Resolve</p></div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div><h3 id="stat-high">0</h3><p>Open High Priority</p></div>
+                </div>
+            </div>
+
+            <div class="two-columns">
+                <!-- Category chart -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Issues by Category</h3>
+                        <div class="chart-legend">
+                            <span><i style="background-color: #26348b;"></i>Open</span>
+                            <span><i style="background-color: #16a34a;"></i>Resolved</span>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="column-chart" id="category-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Status overview -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Issues by Status</h3>
+                    </div>
+                    <div class="panel-body" id="status-bars"></div>
+                </div>
+            </div>
+
+            <div class="two-columns">
+                <!-- Location chart -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Hotspots by Location</h3>
+                    </div>
+                    <div class="panel-body" id="location-bars"></div>
+                </div>
+
+                <!-- Priority + teams -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Issues by Priority</h3>
+                    </div>
+                    <div class="panel-body" id="priority-bars"></div>
+
+                    <div class="panel-header panel-header-top">
+                        <h3>Work by Team</h3>
+                    </div>
+                    <div class="panel-body" id="team-bars"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/sample-data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/stats.js"></script>
+</body>
+</html>

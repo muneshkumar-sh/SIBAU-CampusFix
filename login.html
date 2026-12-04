@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIBAU CampusFix - Login</title>
+
+    <link rel="icon" href="assets/images/logo.jpg">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <!-- Left Side -->
+
+        <div class="login-left">
+
+            <a href="index.html" class="logo">
+
+                <img src="assets/images/logo.jpg" alt="Sukkur IBA Logo">
+
+                <div>
+                    <h2>SIBAU CampusFix</h2>
+                    <p>SUKKUR IBA UNIVERSITY</p>
+                </div>
+
+            </a>
+
+            <div>
+
+                <p class="quote">
+                    "A better campus starts with one report.
+                    Help us keep Sukkur IBA running at its best."
+                </p>
+
+                <div class="login-tags">
+                    <span>Report issues</span>
+                    <span>Track status</span>
+                    <span>Get them fixed</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Right Side -->
+
+        <div class="login-right">
+
+            <div class="login-box">
+
+                <h1>Welcome Back</h1>
+
+                <p>Sign in with your CampusFix demo account to continue.</p>
+
+
+                <form id="login-form">
+
+                    <!-- Role Selection -->
+
+                    <div class="role-select">
+
+                        <input type="radio"
+                            name="role"
+                            id="student"
+                            value="student"
+                            checked>
+
+                        <label for="student">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            Student
+                        </label>
+
+                        <input type="radio"
+                            name="role"
+                            id="admin"
+                            value="admin">
+
+                        <label for="admin">
+                            <i class="fa-solid fa-user-shield"></i>
+                            Admin
+                        </label>
+
+                    </div>
+
+
+                    <!-- Error Message -->
+
+                    <p id="login-error" class="login-error"></p>
+
+
+                    <!-- Username -->
+
+                    <div class="form-group">
+
+                        <label for="username">Username</label>
+
+                        <input type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <input type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                    </div>
+
+
+                    <!-- Remember Me -->
+
+                    <div class="form-options">
+
+                        <label for="remember">
+
+                            <input type="checkbox"
+                                id="remember"
+                                name="remember">
+
+                            Remember me
+
+                        </label>
+
+                        <a href="#" id="forgot-link">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- Login Button -->
+
+                    <button type="submit" class="btn btn-blue">
+                        Login
+                    </button>
+
+                </form>
+
+
+                <!-- Demo Accounts -->
+
+                <div class="demo-info">
+
+                    <b>Demo Accounts (for project)</b>
+
+                    <br>
+
+                    Student 1: yougesh / yougesh123
+
+                    <br>
+
+                    Student 2: munesh / munesh123
+
+                    <br>
+
+                    Admin: admin / admin123
+
+                </div>
+
+
+                <!-- Back to Home -->
+
+                <a href="index.html" class="back-home">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>

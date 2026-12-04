@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue - SIBAU CampusFix</title>
+    <link rel="icon" href="assets/images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.jpg" alt="Sukkur IBA Logo">
+                <div>
+                    <h2>SIBAU CampusFix</h2>
+                    <p>SUKKUR IBA UNIVERSITY</p>
+                </div>
+            </a>
+
+            <nav class="menu">
+                <p class="menu-title">STUDENT</p>
+                <a href="student-dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="report-issue.html" class="active"><i class="fa-solid fa-plus"></i> Report Issue</a>
+                <a href="my-issues.html"><i class="fa-solid fa-list"></i> My Issues <span class="count"
+                        id="active-count">0</span></a>
+                <p class="menu-title">ACCOUNT</p>
+                <a href="login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </nav>
+
+            <p class="sidebar-footer">&copy; Sukkur IBA University</p>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main">
+
+            <div class="topbar">
+                <h1 id="page-heading">Report an Issue</h1>
+                <a href="#" class="bell"><i class="fa-regular fa-bell"></i><span></span></a>
+                <div class="user-info">
+                    <div class="avatar" id="user-avatar"></div>
+                    <div>
+                        <h4 id="user-name"></h4>
+                        <p id="user-role"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3 id="form-heading">New Issue Report</h3>
+                        <small class="muted">Fields with <span class="required">*</span> are required</small>
+                    </div>
+
+                    <div class="panel-body">
+                        <!-- shown by report.js after the issue is saved -->
+                        <div class="success-box" id="success-box">
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            <h3 id="success-heading">Issue submitted!</h3>
+
+                            <p>
+                                Your issue <b id="success-id"></b>
+                                <span id="success-message">
+                                    has been reported. Opening the details...
+                                </span>
+                            </p>
+                        </div>
+
+                        <!-- novalidate: report.js does the validation and shows our own messages -->
+                        <form id="report-form" novalidate>
+
+                            <!-- Category -->
+                            <div class="form-group">
+                                <label>Category <span class="required">*</span></label>
+                                <div class="category-options">
+                                    <input type="radio" name="category" id="cat-ac" value="Air Conditioning" checked>
+                                    <label for="cat-ac"><i class="fa-solid fa-snowflake"></i>Air Conditioning</label>
+
+                                    <input type="radio" name="category" id="cat-electric" value="Electrical">
+                                    <label for="cat-electric"><i class="fa-solid fa-lightbulb"></i>Electrical</label>
+
+                                    <input type="radio" name="category" id="cat-wifi" value="Wi-Fi">
+                                    <label for="cat-wifi"><i class="fa-solid fa-wifi"></i>Wi-Fi / Internet</label>
+
+                                    <input type="radio" name="category" id="cat-water" value="Water Leakage">
+                                    <label for="cat-water"><i class="fa-solid fa-droplet"></i>Water Leakage</label>
+
+                                    <input type="radio" name="category" id="cat-furniture" value="Furniture">
+                                    <label for="cat-furniture"><i class="fa-solid fa-chair"></i>Furniture</label>
+
+                                    <input type="radio" name="category" id="cat-equipment" value="Equipment">
+                                    <label for="cat-equipment"><i class="fa-solid fa-display"></i>Equipment</label>
+
+                                    <input type="radio" name="category" id="cat-clean" value="Cleanliness">
+                                    <label for="cat-clean"><i class="fa-solid fa-broom"></i>Cleanliness</label>
+
+                                    <input type="radio" name="category" id="cat-other" value="Other">
+                                    <label for="cat-other"><i class="fa-solid fa-ellipsis"></i>Other</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="title">Issue Title <span class="required">*</span></label>
+                                <input type="text" id="title" name="title" maxlength="100"
+                                    placeholder="e.g. AC not cooling in Room 204" required>
+                                <p class="error-text" id="title-error"></p>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="location">Building / Location <span class="required">*</span></label>
+                                    <select id="location" name="location" required>
+                                        <option value="">-- Select location --</option>
+                                        <option>Academic Block I</option>
+                                        <option>Academic Block II</option>
+                                        <option>Library</option>
+                                        <option>CS Labs</option>
+                                        <option>Admin Block</option>
+                                        <option>Boys Hostel</option>
+                                        <option>Girls Hostel</option>
+                                        <option>Cafeteria</option>
+                                        <option>Sports Complex</option>
+                                    </select>
+                                    <p class="error-text" id="location-error"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="room">Room / Exact Spot <span class="required">*</span></label>
+                                    <input type="text" id="room" name="room" maxlength="100"
+                                        placeholder="e.g. Room 204, near stairs" required>
+                                    <p class="error-text" id="room-error"></p>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="date">Date & Time Noticed <span class="required">*</span></label>
+                                    <input type="datetime-local" id="date" name="date" required>
+                                    <p class="error-text" id="date-error"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Priority <span class="required">*</span></label>
+                                    <div class="priority-options">
+                                        <input type="radio" name="priority" id="low" value="Low">
+                                        <label for="low">Low</label>
+
+                                        <input type="radio" name="priority" id="medium" value="Medium" checked>
+                                        <label for="medium">Medium</label>
+
+                                        <input type="radio" name="priority" id="high" value="High">
+                                        <label for="high">High</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Description <span class="required">*</span></label>
+                                <textarea id="description" name="description" rows="4" maxlength="500"
+                                    placeholder="Describe the problem in detail..." required></textarea>
+                                <p class="char-count" id="char-count">0 / 500</p>
+                                <p class="error-text" id="description-error"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="image">Photo (optional)</label>
+
+                                <div class="upload-box">
+
+                                    <i class="fa-solid fa-image"></i>
+
+                                    <p>
+                                        Upload a photo of the problem
+                                        (JPG, PNG or WebP, max 10 MB)
+                                    </p>
+
+                                    <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
+
+                                    <div id="image-preview" class="image-preview"></div>
+
+                                    <button type="button" id="remove-image" class="btn btn-light"
+                                        style="display: none;">
+
+                                        <i class="fa-solid fa-trash"></i>
+                                        Remove Photo
+
+                                    </button>
+
+                                </div>
+
+                                <p class="error-text" id="image-error"></p>
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="reset" class="btn btn-light">Clear</button>
+                                <button type="submit" class="btn btn-blue"><i class="fa-solid fa-paper-plane"></i>Submit
+                                    Issue</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/sample-data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/report.js"></script>
+    <script src="js/notifications.js"></script>
+</body>
+
+</html>

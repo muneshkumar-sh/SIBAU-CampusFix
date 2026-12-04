@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Details - SIBAU CampusFix</title>
+    <link rel="icon" href="assets/images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.jpg" alt="Sukkur IBA Logo">
+            <div>
+                <h2>SIBAU CampusFix</h2>
+                <p>SUKKUR IBA UNIVERSITY</p>
+            </div>
+        </a>
+
+        <nav class="menu">
+            <p class="menu-title">STUDENT</p>
+            <a href="student-dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="report-issue.html"><i class="fa-solid fa-plus"></i> Report Issue</a>
+            <a href="my-issues.html" class="active"><i class="fa-solid fa-list"></i> My Issues <span class="count" id="active-count">0</span></a>
+            <p class="menu-title">ACCOUNT</p>
+            <a href="login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+
+        <p class="sidebar-footer">&copy; Sukkur IBA University</p>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Issue Details</h1>
+            <a href="#" class="bell"><i class="fa-regular fa-bell"></i><span></span></a>
+            <div class="user-info">
+                <div class="avatar" id="user-avatar"></div>
+                <div>
+                    <h4 id="user-name"></h4>
+                    <p id="user-role"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <a href="my-issues.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to My Issues</a>
+
+            <!-- everything below is filled by details.js -->
+            <div id="issue-content">
+                <div class="details-header">
+                    <div>
+                        <span class="issue-id" id="issue-meta"></span>
+                        <h2 id="issue-title">Loading...</h2>
+                        <span id="issue-status"></span>
+                        <span id="issue-priority"></span>
+                    </div>
+                </div>
+
+                <!-- Status tracker -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Issue Progress</h3>
+                        <small class="muted" id="step-text"></small>
+                    </div>
+                    <div class="tracker" id="tracker"></div>
+                </div>
+
+                <!-- Issue information -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Issue Information</h3>
+                    </div>
+                    <div class="panel-body">
+                        <p id="issue-description" style="margin-bottom: 18px;"></p>
+
+                        <div class="details-info">
+                            <div class="info-list">
+                                <span>Category</span>      <b id="info-category"></b>
+                                <span>Location</span>      <b id="info-location"></b>
+                                <span>Date Noticed</span>  <b id="info-noticed"></b>
+                                <span>Reported By</span>   <b id="info-reporter"></b>
+                                <span>Assigned To</span>   <b id="info-assigned"></b>
+                                <span>Last Updated</span>  <b id="info-updated"></b>
+                                <span>Latest Note</span>   <b id="info-note"></b>
+                            </div>
+
+                            <div class="photo-box" id="photo-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/sample-data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/details.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

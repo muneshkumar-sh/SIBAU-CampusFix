@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Issues - SIBAU CampusFix</title>
+    <link rel="icon" href="assets/images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.jpg" alt="Sukkur IBA Logo">
+            <div>
+                <h2>SIBAU CampusFix</h2>
+                <p>SUKKUR IBA UNIVERSITY</p>
+            </div>
+        </a>
+
+        <nav class="menu">
+            <p class="menu-title">ADMIN</p>
+            <a href="admin-dashboard.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="all-issues.html" class="active"><i class="fa-solid fa-list-check"></i> All Issues <span class="count" id="pending-count">0</span></a>
+            <a href="statistics.html"><i class="fa-solid fa-chart-column"></i> Statistics</a>
+            <p class="menu-title">ACCOUNT</p>
+            <a href="login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+
+        <p class="sidebar-footer">&copy; Sukkur IBA University</p>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>All Issues</h1>
+            <a href="#" class="bell"><i class="fa-regular fa-bell"></i><span></span></a>
+            <div class="user-info">
+                <div class="avatar" id="user-avatar"></div>
+                <div>
+                    <h4 id="user-name"></h4>
+                    <p id="user-role"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+
+            <!-- quick status tabs -->
+            <div class="status-tabs" id="status-tabs"></div>
+
+            <div class="manage-layout">
+
+                <!-- LEFT: list of all issues -->
+                <div class="panel">
+                    <div class="filter-bar">
+                        <input type="text" id="search-input" placeholder="Search by ID, title, location or student...">
+                        <select id="status-filter">
+                            <option value="">All Status</option>
+                            <option>Reported</option>
+                            <option>Under Review</option>
+                            <option>Assigned</option>
+                            <option>In Progress</option>
+                            <option>Resolved</option>
+                        </select>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option>Air Conditioning</option>
+                            <option>Electrical</option>
+                            <option>Wi-Fi</option>
+                            <option>Water Leakage</option>
+                            <option>Furniture</option>
+                            <option>Equipment</option>
+                            <option>Cleanliness</option>
+                            <option>Other</option>
+                        </select>
+                        <select id="location-filter">
+                            <option value="">All Locations</option>
+                            <option>Academic Block I</option>
+                            <option>Academic Block II</option>
+                            <option>Library</option>
+                            <option>CS Labs</option>
+                            <option>Admin Block</option>
+                            <option>Boys Hostel</option>
+                            <option>Girls Hostel</option>
+                            <option>Cafeteria</option>
+                            <option>Sports Complex</option>
+                        </select>
+                        <select id="priority-filter">
+                            <option value="">All Priority</option>
+                            <option>High</option>
+                            <option>Medium</option>
+                            <option>Low</option>
+                        </select>
+                        <select id="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="priority">Priority (High first)</option>
+                            <option value="status">Status</option>
+                        </select>
+                        <button type="button" class="btn btn-light small-btn" id="clear-filters">Clear</button>
+                    </div>
+
+                    <div class="table-box">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Issue</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Assigned To</th>
+                                </tr>
+                            </thead>
+                            <!-- rows are added by all-issues.js -->
+                            <tbody id="all-issues-table"></tbody>
+                        </table>
+                    </div>
+
+                    <p class="table-footer muted" id="result-count"></p>
+                </div>
+
+                <!-- RIGHT: manage the selected issue -->
+                <div class="panel manage-panel" id="manage-panel">
+                    <div class="panel-body empty">
+                        <i class="fa-solid fa-hand-pointer"></i>
+                        <p>Click an issue in the list to review and update it.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/sample-data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/all-issues.js"></script>
+</body>
+</html>
