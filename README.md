@@ -4,7 +4,15 @@
 
 A leaking ceiling, a broken projector, a Wi-Fi outage. CampusFix gives students at **Sukkur IBA University** a place to report a problem and follow the repair. The Facilities Office can assign a maintenance team and leave updates on the same report.
 
-[Run locally](#run-locally) · [Demo accounts](#demo-accounts) · [Issue workflow](#issue-workflow) · [Testing](#testing) · [Project team](#project-team)
+[Run locally](#run-locally) · [Demo accounts](#demo-accounts) · [Issue workflow](#issue-workflow) · [Project structure](#project-structure) · [Testing](#testing) · [Project team](#project-team)
+
+## Project Objectives
+
+- Provide a common platform for reporting campus issues.
+- Make issue reporting and tracking easier for students.
+- Help administrators manage maintenance requests.
+- Improve communication between students and the Facilities Office.
+- Maintain issue history and generate reports.
 
 ## Run locally
 
@@ -32,11 +40,45 @@ Open [CampusFix on localhost](http://127.0.0.1:8000/) and choose **Login**. If y
 
 **Reported → Under Review → Assigned → In Progress → Resolved**
 
-| Students | Facilities Office |
-| --- | --- |
-| Report an issue with its location, category, priority and an optional photo. Preview the photo before submitting. | Review incoming issues, assign a team at the **Assigned** stage and record maintenance notes. |
-| Search, filter and sort personal reports. Edit or withdraw eligible reports before review. | Search, filter and sort all reports. Advance issues through the repair stages or delete a record. |
-| Follow the activity history, check notifications and mark updates as read. | Monitor status totals and team workload, export CSV reports and reset the demo data. |
+## Main Features
+
+### Student Module
+
+- Student login and logout.
+- Personalized student dashboard.
+- Report campus issues with priority and category selection.
+- Form validation for required fields.
+- Optional image upload, preview and compression.
+- View, edit and withdraw eligible reported issues.
+- Search, filter and sort personal issues.
+- Track issue status and activity history.
+- Receive notifications for issue updates.
+- Mark notifications as read.
+
+### Administrator Module
+
+- Administrator login and logout.
+- Dashboard with issue summaries.
+- View and manage all reported issues.
+- Search, filter and sort issue records.
+- Assign issues to maintenance teams.
+- Update issue statuses through controlled transitions.
+- Add maintenance notes for students.
+- Delete issue records.
+- View statistics and maintenance team workload.
+- Export issue reports in CSV format.
+- Reset demonstration data.
+
+### Common Features
+
+- Role-based page access.
+- Client-side session management.
+- Remember Me functionality.
+- Responsive user interface.
+- Persistent browser-based data storage.
+- Automatic issue ID generation.
+- Input validation and error messages.
+- Confirmation before deleting records.
 
 ## Testing
 
@@ -59,21 +101,93 @@ Manual testing also covers photo compression, issue ownership and withdrawal, no
 
 CampusFix is a frontend Web Engineering project. On the first visit, it loads sample issues from [data/issues.json](data/issues.json). Issue IDs, records, photos, activity history and notification read status persist in local storage. **Remember Me** keeps the login there too. A regular login uses session storage for the current tab.
 
-Each browser profile has its own copy of the data. The demo accounts and role checks run in the browser. The project roadmap includes a shared database, server-side authentication, university CMS integration, email notifications and real-time updates.
+## Technologies Used
 
-<details>
-<summary><strong>Explore the repository</strong></summary>
+| Technology | Purpose |
+|---|---|
+| HTML5 | Web page structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Application logic and interactivity |
+| JSON | Initial sample data |
+| LocalStorage | Persistent issue records and Remember Me sessions |
+| SessionStorage | Temporary login sessions |
+| Font Awesome | User interface icons |
+| Google Fonts | Typography |
+| Git and GitHub | Version control and collaboration |
+| Node.js | Built-in test runner for JavaScript regression tests |
+| Playwright | Browser tests for student and administrator workflows |
 
-| Location | Contents |
-| --- | --- |
-| [index.html](index.html) | Landing page and entry point |
-| [report-issue.html](report-issue.html) · [my-issues.html](my-issues.html) | Student reporting and personal issue lists |
-| [all-issues.html](all-issues.html) · [statistics.html](statistics.html) | Administration, maintenance workload and reports |
-| [js/](js/) | JavaScript for sessions, issue storage, filters, notifications and dashboards |
-| [css/](css/) · [assets/](assets/) | Responsive styles and campus imagery. The interface uses Google Fonts and Font Awesome. |
-| [tests/](tests/) | Node.js regression tests and Playwright browser tests |
+## Project Structure
 
-</details>
+```text
+SIBAU-CampusFix/
+├── assets/
+│   ├── images/
+│   │   ├── admin-block.png
+│   │   ├── campus.jpg
+│   │   └── logo.jpg
+│   └── readme/
+│       └── campusfix.svg
+├── css/
+│   ├── dashboard.css
+│   └── style.css
+├── data/
+│   └── issues.json
+├── js/
+│   ├── admin.js
+│   ├── all-issues.js
+│   ├── auth.js
+│   ├── details.js
+│   ├── filters.js
+│   ├── home.js
+│   ├── notifications.js
+│   ├── report.js
+│   ├── sample-data.js
+│   ├── stats.js
+│   ├── storage.js
+│   └── student.js
+├── tests/
+│   ├── browser/
+│   │   ├── .gitignore
+│   │   ├── admin-updates.spec.cjs
+│   │   ├── package-lock.json
+│   │   ├── package.json
+│   │   ├── playwright.config.cjs
+│   │   ├── README.md
+│   │   ├── serve.cjs
+│   │   ├── session.cjs
+│   │   └── student-report.spec.cjs
+│   ├── app.cjs
+│   ├── issue-views.test.cjs
+│   ├── login.test.cjs
+│   └── storage.test.cjs
+├── admin-dashboard.html
+├── all-issues.html
+├── index.html
+├── issue-details.html
+├── login.html
+├── my-issues.html
+├── README.md
+├── report-issue.html
+├── statistics.html
+└── student-dashboard.html
+```
+
+## Project Limitations
+
+- The project is frontend-based and does not use a backend server or database.
+- Authentication and role-based access are implemented for academic demonstration purposes only.
+- Data is stored locally in the browser and is not synchronized across different devices.
+- Notifications are based on locally stored issue updates.
+
+## Future Improvements
+
+- Backend server and database integration.
+- Secure user authentication.
+- University CMS account integration.
+- Email notifications.
+- Real-time issue updates.
+- Centralized data storage.
 
 ## Project team
 
