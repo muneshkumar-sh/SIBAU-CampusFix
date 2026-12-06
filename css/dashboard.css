@@ -1960,18 +1960,26 @@ tr.selected-row td {
     }
 
     .sidebar {
-        position: static;
+        --mobile-nav-height: 72px;
 
+        position: sticky;
+        top: 0;
+        z-index: 40;
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
         width: 100%;
-        height: auto;
+        height: var(--mobile-nav-height);
+        min-height: var(--mobile-nav-height);
 
-        padding: 16px;
+        padding: 12px 16px;
 
         overflow-y: visible;
     }
 
     .sidebar .logo {
-        margin-bottom: 16px;
+        margin-bottom: 0;
     }
 
     .sidebar .logo h2 {
@@ -1979,20 +1987,36 @@ tr.selected-row td {
     }
 
     .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 41;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        width: 86vw;
+        max-width: 420px;
+        height: calc(100vh - var(--mobile-nav-height));
+        overflow-y: auto;
+        padding: 20px 16px;
+        border-radius: 0 0 12px 0;
+        background: linear-gradient(180deg, #18215e, #141c50);
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar.menu-open .menu {
         display: flex;
-        align-items: center;
+    }
 
-        gap: 6px;
-
-        overflow-x: auto;
-
-        padding-bottom: 5px;
+    .sidebar .nav-toggle {
+        display: inline-flex;
     }
 
     .menu a {
-        flex-shrink: 0;
-
-        padding: 10px 12px;
+        width: 100%;
+        min-height: 48px;
+        padding: 13px 12px;
         margin: 0;
 
         white-space: nowrap;
@@ -2001,7 +2025,9 @@ tr.selected-row td {
     }
 
     .menu a.active {
-        box-shadow: inset 0 -3px 0 #aab6ff;
+        background: white;
+        color: #18215e;
+        box-shadow: none;
     }
 
     .menu-title,
@@ -2069,6 +2095,10 @@ tr.selected-row td {
 @media (max-width: 600px) {
 
     .sidebar {
+        --mobile-nav-height: 64px;
+
+        height: var(--mobile-nav-height);
+        min-height: var(--mobile-nav-height);
         padding: 14px 12px;
     }
 
