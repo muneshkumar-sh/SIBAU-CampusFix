@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img" aria-labelledby="title desc">
+  <title id="title">SIBAU CampusFix</title>
+  <desc id="desc">A campus building at dusk. A light travels through the five stages of a maintenance report.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".5" gradientUnits="objectBoundingBox">
+      <stop stop-color="#151d52"/><stop offset="1" stop-color="#39499c"/>
+    </linearGradient>
+    <pattern id="windows" width="31" height="23" patternUnits="userSpaceOnUse">
+      <path d="M4 4h12v9H4z" fill="#c7d3ff"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif }
+    .signal { animation: travel 8s ease-in-out infinite }
+    @keyframes travel {
+      0%, 8% { transform: translateX(0) }
+      20%, 28% { transform: translateX(175px) }
+      40%, 48% { transform: translateX(350px) }
+      60%, 68% { transform: translateX(525px) }
+      80%, 94% { transform: translateX(700px); opacity: 1 }
+      98% { transform: translateX(700px); opacity: 0 }
+      99% { transform: translateX(0); opacity: 0 }
+    }
+    @media (prefers-reduced-motion: reduce) { .signal { animation: none } }
+  </style>
+  <rect width="1000" height="280" rx="18" fill="url(#sky)"/>
+  <g fill="#f6f6ff">
+    <text x="54" y="52" font-size="17" letter-spacing="3">SUKKUR IBA UNIVERSITY</text>
+    <text x="50" y="147" font-size="87" font-weight="700" letter-spacing="-4">CampusFix</text>
+  </g>
+  <g aria-hidden="true">
+    <circle cx="815" cy="81" r="44" fill="#ffd78a"/>
+    <path d="M577 180v-54l125-46 125 46v54z" fill="#a6b9f3"/>
+    <path d="M596 180v-45h211v45z" fill="url(#windows)"/>
+    <path d="M735 180v-56h202v56z" fill="#788ed1"/>
+    <path d="M746 176v-43h177v43z" fill="url(#windows)"/>
+    <path d="M557 181h395" stroke="#cfdaff" stroke-width="3"/>
+  </g>
+  <path d="M90 212h700" stroke="#b2c0f3" stroke-width="2"/>
+  <g fill="#202d70" stroke="#d8e0ff" stroke-width="3">
+    <circle cx="90" cy="212" r="6"/><circle cx="265" cy="212" r="6"/>
+    <circle cx="440" cy="212" r="6"/><circle cx="615" cy="212" r="6"/>
+    <circle cx="790" cy="212" r="6"/>
+  </g>
+  <circle class="signal" cx="90" cy="212" r="8" fill="#ffd78a"/>
+  <g text-anchor="middle" font-size="18" fill="#f6f6ff">
+    <text x="90" y="249">Reported</text><text x="265" y="249">Under Review</text>
+    <text x="440" y="249">Assigned</text><text x="615" y="249">In Progress</text>
+    <text x="790" y="249">Resolved</text>
+  </g>
+</svg>
