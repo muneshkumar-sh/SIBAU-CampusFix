@@ -201,8 +201,7 @@ if (loginForm) {
 
             alert(
                 "Please contact the IT Office (Admin Block) " +
-                "to reset your SIBAU password.\n\n" +
-                "For this demo, use the accounts shown below the form."
+                "to reset your SIBAU password."
             );
         });
     }

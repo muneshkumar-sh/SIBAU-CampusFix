@@ -899,28 +899,6 @@ footer .container {
 }
 
 
-/* ---------- Demo Account Information ---------- */
-
-.demo-info {
-    margin-top: 22px;
-
-    padding: 16px 18px;
-
-    background-color: var(--primary-light);
-    border: 1px solid #dfe3f8;
-    border-radius: 10px;
-
-    font-size: 13px;
-    line-height: 1.8;
-
-    overflow-wrap: anywhere;
-}
-
-.demo-info b {
-    color: var(--primary);
-}
-
-
 /* ---------- Back to Home ---------- */
 
 .back-home {
