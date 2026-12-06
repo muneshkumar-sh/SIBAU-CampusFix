@@ -1,224 +1,85 @@
 # SIBAU CampusFix
 
-## Project Description
+![CampusFix campus illustration with an animated marker following a report from Reported to Resolved](assets/readme/campusfix.svg)
 
-SIBAU CampusFix is a web-based campus issue reporting and tracking system developed as part of our Web Engineering course at Sukkur IBA University.
+A leaking ceiling, a broken projector, a Wi-Fi outage. CampusFix gives students at **Sukkur IBA University** a place to report a problem and follow the repair. The Facilities Office can assign a maintenance team and leave updates on the same report.
 
-The system allows students to report campus-related problems, such as electrical faults, damaged furniture, Wi-Fi issues, water leakage and cleanliness problems. Administrators can review reported issues, assign maintenance teams, update statuses and monitor issue resolution.
+[Run locally](#run-locally) · [Demo accounts](#demo-accounts) · [Issue workflow](#issue-workflow) · [Testing](#testing) · [Project team](#project-team)
 
-## Project Objectives
+## Run locally
 
-- Provide a common platform for reporting campus issues.
-- Make issue reporting and tracking easier for students.
-- Help administrators manage maintenance requests.
-- Improve communication between students and the Facilities Office.
-- Maintain issue history and generate reports.
+Clone the repository and serve it with Python 3 from the project root.
 
-## Main Features
-
-### Student Module
-
-- Student login and logout.
-- Personalized student dashboard.
-- Report campus issues with priority and category selection.
-- Form validation for required fields.
-- Optional image upload, preview and compression.
-- View, edit and withdraw eligible reported issues.
-- Search, filter and sort personal issues.
-- Track issue status and activity history.
-- Receive notifications for issue updates.
-- Mark notifications as read.
-
-### Administrator Module
-
-- Administrator login and logout.
-- Dashboard with issue summaries.
-- View and manage all reported issues.
-- Search, filter and sort issue records.
-- Assign issues to maintenance teams.
-- Update issue statuses through controlled transitions.
-- Add maintenance notes for students.
-- Delete issue records.
-- View statistics and maintenance team workload.
-- Export issue reports in CSV format.
-- Reset demonstration data.
-
-### Common Features
-
-- Role-based page access.
-- Client-side session management.
-- Remember Me functionality.
-- Responsive user interface.
-- Persistent browser-based data storage.
-- Automatic issue ID generation.
-- Input validation and error messages.
-- Confirmation before deleting records.
-
-## Issue Status Workflow
-
-Each issue follows the following status workflow:
-
-```text
-Reported
-    ↓
-Under Review
-    ↓
-Assigned
-    ↓
-In Progress
-    ↓
-Resolved
-```
-
-Administrators must follow the correct status sequence. Maintenance teams can be assigned when an issue reaches the Assigned stage.
-
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Web page structure |
-| CSS3 | Styling and responsive design |
-| JavaScript | Application logic and interactivity |
-| JSON | Initial sample data |
-| LocalStorage | Persistent issue records and Remember Me sessions |
-| SessionStorage | Temporary login sessions |
-| Font Awesome | User interface icons |
-| Google Fonts | Typography |
-| Git and GitHub | Version control and collaboration |
-
-## Project Structure
-
-```text
-SIBAU-CampusFix/
-├── assets/
-│   └── images/
-├── css/
-│   ├── dashboard.css
-│   └── style.css
-├── data/
-│   └── issues.json
-├── js/
-│   ├── admin.js
-│   ├── all-issues.js
-│   ├── auth.js
-│   ├── details.js
-│   ├── filters.js
-│   ├── home.js
-│   ├── notifications.js
-│   ├── report.js
-│   ├── sample-data.js
-│   ├── stats.js
-│   ├── storage.js
-│   └── student.js
-├── admin-dashboard.html
-├── all-issues.html
-├── index.html
-├── issue-details.html
-├── login.html
-├── my-issues.html
-├── report-issue.html
-├── statistics.html
-├── student-dashboard.html
-└── README.md
-```
-
-## How to Run
-
-### Step 1: Clone the Repository
-
-```bash
+```sh
 git clone https://github.com/muneshkumar-sh/SIBAU-CampusFix.git
-```
-
-### Step 2: Open the Project
-
-```bash
 cd SIBAU-CampusFix
-code .
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-### Step 3: Start the Application
+Open [CampusFix on localhost](http://127.0.0.1:8000/) and choose **Login**. If you use VS Code with Live Server, you can also right-click `index.html` and choose **Open with Live Server**.
 
-1. Install the Live Server extension in Visual Studio Code.
-2. Open `index.html`.
-3. Right-click and select **Open with Live Server**.
-4. Open the login page.
-5. Use one of the demo accounts provided below.
-
-No additional packages, backend server or database installation is required.
-
-## Demo Accounts
+## Demo accounts
 
 | Role | Username | Password |
-|---|---|---|
-| Student | munesh | munesh123 |
-| Student | yougesh | yougesh123 |
-| Administrator | admin | admin123 |
+| --- | --- | --- |
+| Student | `munesh` | `munesh123` |
+| Student | `yougesh` | `yougesh123` |
+| Administrator | `admin` | `admin123` |
 
-These accounts are provided for demonstration and testing purposes only.
+**Try a handoff.** Sign in as a student, report an issue and copy its ID. Log out, sign in as the administrator in the same browser, and search for that ID under **All Issues**. Move it to **Under Review** and add a note. Sign back in as the student to see the update.
 
-## Data Storage
+## Issue workflow
 
-The application uses browser-based storage to manage its data.
+**Reported → Under Review → Assigned → In Progress → Resolved**
 
-- **JSON:** Provides initial sample issue records.
-- **LocalStorage:** Stores issue records, uploaded images, activity history, notification read status and persistent login information.
-- **SessionStorage:** Stores temporary login information.
+| Students | Facilities Office |
+| --- | --- |
+| Report an issue with its location, category, priority and an optional photo. Preview the photo before submitting. | Review incoming issues, assign a team at the **Assigned** stage and record maintenance notes. |
+| Search, filter and sort personal reports. Edit or withdraw eligible reports before review. | Search, filter and sort all reports. Advance issues through the repair stages or delete a record. |
+| Follow the activity history, check notifications and mark updates as read. | Monitor status totals and team workload, export CSV reports and reset the demo data. |
 
-Issue records remain available after refreshing the page or logging out.
+## Testing
 
-## Project Testing
+Run these commands from the repository root. The Node.js suite exercises login, browser storage, filtering and dashboard calculations.
 
-The main areas covered by our manual testing process include:
+```sh
+node --test tests/storage.test.cjs tests/issue-views.test.cjs tests/login.test.cjs
+```
 
-- Login, logout and role-based access.
-- Issue reporting and form validation.
-- Image upload and compression.
-- Create, Read, Update and Delete operations.
-- Student issue ownership.
-- Administrator status transitions.
-- Maintenance team assignment.
-- Activity history and notifications.
-- Searching, filtering and sorting.
-- Statistics and CSV export.
-- Data persistence.
-- Responsive design.
+The Playwright suite uses **Google Chrome** to submit a student report, check form errors and follow an administrator’s updates through resolution. With Node.js, npm and Chrome installed, run:
 
-## Project Limitations
+```sh
+npm ci --prefix tests/browser
+npm test --prefix tests/browser
+```
 
-- The project is frontend-based and does not use a backend server or database.
-- Authentication and role-based access are implemented for academic demonstration purposes only.
-- Data is stored locally in the browser and is not synchronized across different devices.
-- Notifications are based on locally stored issue updates.
+Manual testing also covers photo compression, issue ownership and withdrawal, notifications, CSV export and responsive layouts. [Browser test setup](tests/browser/README.md)
 
-## Future Improvements
+## How the demo stores data
 
-- Backend server and database integration.
-- Secure user authentication.
-- University CMS account integration.
-- Email notifications.
-- Real-time issue updates.
-- Centralized data storage.
+CampusFix is a frontend Web Engineering project. On the first visit, it loads sample issues from [data/issues.json](data/issues.json). Issue IDs, records, photos, activity history and notification read status persist in local storage. **Remember Me** keeps the login there too. A regular login uses session storage for the current tab.
 
-## Project Members
+Each browser profile has its own copy of the data. The demo accounts and role checks run in the browser. The project roadmap includes a shared database, server-side authentication, university CMS integration, email notifications and real-time updates.
 
-| Name | Responsibilities |
-|---|---|
+<details>
+<summary><strong>Explore the repository</strong></summary>
+
+| Location | Contents |
+| --- | --- |
+| [index.html](index.html) | Landing page and entry point |
+| [report-issue.html](report-issue.html) · [my-issues.html](my-issues.html) | Student reporting and personal issue lists |
+| [all-issues.html](all-issues.html) · [statistics.html](statistics.html) | Administration, maintenance workload and reports |
+| [js/](js/) | JavaScript for sessions, issue storage, filters, notifications and dashboards |
+| [css/](css/) · [assets/](assets/) | Responsive styles and campus imagery. The interface uses Google Fonts and Font Awesome. |
+| [tests/](tests/) | Node.js regression tests and Playwright browser tests |
+
+</details>
+
+## Project team
+
+Developed for **Web Engineering**, fifth semester of the **BS Software Engineering** program at **Sukkur IBA University**.
+
+| Member | Contribution |
+| --- | --- |
 | Munesh Kumar | Development, student module and functional testing |
 | Yougesh Kumar | Development, administrator module and functional testing |
-
-## Academic Information
-
-**Project:** SIBAU CampusFix
-
-**Course:** Web Engineering
-
-**Degree:** BS Software Engineering
-
-**Semester:** 5th Semester
-
-**University:** Sukkur IBA University
-
----
-
-Developed as an academic project for the Web Engineering course at Sukkur IBA University.
